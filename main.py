@@ -196,31 +196,32 @@ def optimal_moves(board):
              g9, d9, t9) = move_table[move_base | (source << 4) | tile]
             child_manhattan = manhattan + delta
             # Refresh each instance's excess for the one group the
-            # moving tile belongs to in that instance.
-            old = index[g0]; new = old + d0; c0 = e0 + t0[new] - t0[old]
-            old = index[g1]; new = old + d1; c1 = e1 + t1[new] - t1[old]
-            old = index[g2]; new = old + d2; c2 = e2 + t2[new] - t2[old]
-            old = index[g3]; new = old + d3; c3 = e3 + t3[new] - t3[old]
-            old = index[g4]; new = old + d4; c4 = e4 + t4[new] - t4[old]
-            old = index[g5]; new = old + d5; c5 = e5 + t5[new] - t5[old]
-            old = index[g6]; new = old + d6; c6 = e6 + t6[new] - t6[old]
-            old = index[g7]; new = old + d7; c7 = e7 + t7[new] - t7[old]
-            old = index[g8]; new = old + d8; c8 = e8 + t8[new] - t8[old]
-            old = index[g9]; new = old + d9; c9 = e9 + t9[new] - t9[old]
+            # moving tile belongs to in that instance, keeping the
+            # group's new index for the child's own index list.
+            old = index[g0]; n0 = old + d0; c0 = e0 + t0[n0] - t0[old]
+            old = index[g1]; n1 = old + d1; c1 = e1 + t1[n1] - t1[old]
+            old = index[g2]; n2 = old + d2; c2 = e2 + t2[n2] - t2[old]
+            old = index[g3]; n3 = old + d3; c3 = e3 + t3[n3] - t3[old]
+            old = index[g4]; n4 = old + d4; c4 = e4 + t4[n4] - t4[old]
+            old = index[g5]; n5 = old + d5; c5 = e5 + t5[n5] - t5[old]
+            old = index[g6]; n6 = old + d6; c6 = e6 + t6[n6] - t6[old]
+            old = index[g7]; n7 = old + d7; c7 = e7 + t7[n7] - t7[old]
+            old = index[g8]; n8 = old + d8; c8 = e8 + t8[n8] - t8[old]
+            old = index[g9]; n9 = old + d9; c9 = e9 + t9[n9] - t9[old]
             child_h = child_manhattan + max(
                 c0, c1, c2, c3, c4, c5, c6, c7, c8, c9)
             child_f = child_g + child_h
             child_index = index[:]
-            child_index[g0] = index[g0] + d0
-            child_index[g1] = index[g1] + d1
-            child_index[g2] = index[g2] + d2
-            child_index[g3] = index[g3] + d3
-            child_index[g4] = index[g4] + d4
-            child_index[g5] = index[g5] + d5
-            child_index[g6] = index[g6] + d6
-            child_index[g7] = index[g7] + d7
-            child_index[g8] = index[g8] + d8
-            child_index[g9] = index[g9] + d9
+            child_index[g0] = n0
+            child_index[g1] = n1
+            child_index[g2] = n2
+            child_index[g3] = n3
+            child_index[g4] = n4
+            child_index[g5] = n5
+            child_index[g6] = n6
+            child_index[g7] = n7
+            child_index[g8] = n8
+            child_index[g9] = n9
             seen[child] = child_g
             child_row = buckets[child_f]
             if child_row is None:
